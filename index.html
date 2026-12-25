@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Chapters 4-6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#12141b;--card:#1b1e28;--bd:#2c3140;--tx:#eef0f6;--mut:#9aa1b4;--ac:#6d7cff;--acb:#262c4d;--ok:#22c55e;--okb:#12321f;--no:#ef4444;--nob:#3a1a1d}
+@media (prefers-color-scheme:light){:root{--bg:#f3f4f8;--card:#fff;--bd:#d9dce6;--tx:#171a24;--mut:#667085;--ac:#4f5bd5;--acb:#e6e8fb;--okb:#dcfce7;--nob:#fee2e2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding:18px 14px 40px}
+.card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px 20px 24px}
+.top{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:12px;direction:ltr}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:6px;transition:width .3s}
+.qe{font-size:21px;font-weight:700;direction:ltr;text-align:left}
+.qa{font-size:19px;color:var(--mut);direction:rtl;text-align:right;margin:6px 0 20px}
+.o{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:14px 16px;border:2px solid var(--bd);border-radius:18px;background:transparent;color:var(--tx);font:inherit;font-size:18px;text-align:left;direction:ltr;cursor:pointer}
+.o:active:not(:disabled){border-color:var(--ac)}
+.o:disabled{cursor:default}
+.l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acb);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.o.ok{border-color:var(--ok);background:var(--okb)}
+.o.no{border-color:var(--no);background:var(--nob)}
+.big{text-align:center;font-size:44px;font-weight:800;margin:6px 0}
+.sub{text-align:center;color:var(--mut);margin-bottom:18px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:16px;cursor:pointer}
+.rv{border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:14px}
+.rv .e{direction:ltr;text-align:left;font-weight:600}
+.rv .a{direction:rtl;text-align:right;color:var(--mut);margin-bottom:8px}
+.rv div{margin-top:6px;font-size:15px}
+.rv .w{color:var(--no)}.rv .g{color:var(--ok)}
+.rv .x{direction:rtl;text-align:right}
+h3{margin:22px 0 0;font-size:18px}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+// اختيار من متعدد: [سؤال، صحيح، ترجمته، شرحه، خطأ1، سبب1، خطأ2، سبب2، خطأ3، سبب3]
+// صح/خطأ: [عبارة، True أو False، ترجمة العبارة، شرح، الخيار الآخر، سببه]
+const D=[
+["A formal (business) letter is written for purposes such as:","Applying for a job, apologizing, recommending a person, or requesting information.","التقدم لوظيفة أو الاعتذار أو التوصية بشخص أو طلب معلومات.","يُكتب الخطاب الرسمي بين المؤسسات أو الأفراد لأغراض عملية رسمية.","Chatting casually with friends.","خطأ: الخطاب الرسمي ليس للمحادثة الودية.","Sharing personal feelings only.","خطأ: أسلوبه موضوعي ومباشر.","Internal reminders inside an office.","خطأ: هذا غرض المذكرة (memo)."],
+["A formal letter requires an acceptable salutation and a direct, objective approach in the body.","True","يتطلب الخطاب الرسمي تحية مقبولة وأسلوباً مباشراً وموضوعياً في المتن.","مثل Dear Sir/Madam مع عرض مباشر للموضوع.","False","خطأ: العبارة صحيحة."],
+["Where is the sender’s (return) address written in a formal letter?","At the top right-hand corner of the page.","في الزاوية العلوية اليمنى من الصفحة.","وتُترك بعده سطر فارغ، ويُحذف إن استُخدم ورق بترويسة الجهة.","At the top left-hand corner.","خطأ: الجهة اليسرى لعنوان المستلم.","At the bottom of the page.","خطأ: لا يُكتب أسفل الصفحة.","In the center of the page.","خطأ: يُكتب في الزاوية العلوية اليمنى."],
+["If letter-headed paper is used, your address is skipped.","True","إذا استُخدم ورق بترويسة الجهة فإن عنوانك يُحذف.","لأن العنوان مطبوع مسبقاً في الترويسة.","False","خطأ: العبارة صحيحة."],
+["Where does the date go in a formal letter?","Directly under your address.","مباشرة تحت عنوانك.","يُترك بعده سطر فارغ، ويُكتب 12th June 2016 أو June 12, 2016.","At the end of the letter.","خطأ: التاريخ في بداية الخطاب.","After the salutation.","خطأ: يأتي قبل عنوان المستلم والتحية.","In the footer.","خطأ: لا يُكتب في التذييل."],
+["Where are the recipient’s title and address (inside address) written?","On the left-hand side, starting below your address and date.","على الجهة اليسرى، تحت عنوانك والتاريخ.","مثل: The General Manager, Star Web Developers.","In the top right-hand corner.","خطأ: هذا موضع عنوان المرسل.","After the closing.","خطأ: يأتي في بداية الخطاب.","After the body.","خطأ: يسبق التحية والمتن."],
+["Where does the subject line appear, and how can it be written?","After the inside address, in bold, uppercase, or both.","بعد عنوان المستلم، بخط عريض أو بحروف كبيرة أو بالاثنين.","يساعد القارئ خصوصاً إن كان يتلقى بريداً كثيراً.","Before the date, in small plain text.","خطأ: يأتي بعد عنوان المستلم ويجب أن يبرز.","After the signature.","خطأ: لا يأتي بعد التوقيع.","Before your address.","خطأ: عنوان المرسل في الأعلى أولاً."],
+["If you do not know the recipient’s name, which salutation is suitable?","Dear Sir/Madam","السيد/السيدة المحترم/ة.","عند معرفة الاسم يُستخدم اللقب واسم العائلة مثل Dear Mr. Jones.","Hi there","خطأ: عبارة غير رسمية.","Dear friend","خطأ: لا تناسب المراسلة الرسمية.","Hey","خطأ: عامية وغير مناسبة."],
+["The salutation is followed by a colon.","False","تُتبع التحية بنقطتين رأسيتين.","العبارة خاطئة: تتبعها فاصلة (comma) مثل Dear Mr. Jones,","True","خطأ: المستخدم فاصلة وليس نقطتين."],
+["The title Ms. is used for:","A woman, whether married or single.","امرأة سواء كانت متزوجة أو عزباء.","تُستخدم إذا لم تعرف هل تستخدم Mrs. أو Miss.","Only married women.","خطأ: هذا Mrs.","Only single women.","خطأ: هذا Miss.","Men.","خطأ: للرجال Mr."],
+["What should the first paragraph of the letter body do?","Be short and state the purpose of the letter.","أن تكون قصيرة وتذكر غرض الخطاب.","مثل الاستفسار أو الشكوى أو طلب شيء.","Give all the background details.","خطأ: التفاصيل في الفقرات الوسطى.","State the action you expect.","خطأ: هذا دور الفقرة الأخيرة.","Repeat the recipient’s address.","خطأ: العنوان ليس في المتن."],
+["What should the last paragraph of a formal letter state?","The action you expect the recipient to take.","الإجراء الذي تتوقع من المستلم اتخاذه.","مثل رد مبلغ أو إرسال معلومات.","The purpose of the letter.","خطأ: هذا في الفقرة الأولى.","Your full address.","خطأ: العنوان في أعلى الخطاب.","The date.","خطأ: التاريخ في الأعلى."],
+["Which closing is appropriate in a formal letter?","Yours sincerely, Yours faithfully, or With best regards, followed by a comma.","Yours sincerely أو Yours faithfully أو With best regards متبوعة بفاصلة.","ثم عدة أسطر فارغة للتوقيع ثم الاسم.","See you soon!","خطأ: عبارة غير رسمية.","Bye for now","خطأ: لا تناسب الخطاب الرسمي.","Love,","خطأ: عاطفية وغير رسمية."],
+["Why is Enclosures typed below the closing?","To show that documents (such as a resume) are enclosed with the letter.","لبيان أن مستندات (مثل السيرة الذاتية) مرفقة مع الخطاب.","يُكتب سطراً واحداً تحت الخاتمة، ويمكن سرد أسماء المستندات.","To say thank you.","خطأ: ليست عبارة شكر.","To replace the signature.","خطأ: التوقيع منفصل.","To write the sender’s address.","خطأ: العنوان في الأعلى."],
+["The word memorandum comes from the Middle English word memorandus, meaning:","To be remembered","ما يجب تذكره.","المذكرة سجل مكتوب موجز للتواصل الداخلي.","To be written quickly","خطأ: ليس معناها.","To be sent abroad","خطأ: ليس معناها.","To be signed","خطأ: ليس معناها."],
+["A memorandum is best described as:","A brief written record used in offices for internal communication.","سجل مكتوب موجز يُستخدم داخل المكاتب للتواصل الداخلي.","تحتوي نماذجها على To وcc وFrom وDate وSubject.","A long report sent to customers.","خطأ: المذكرة موجزة وداخلية.","A formal letter to another company.","خطأ: هذا هو الخطاب الرسمي.","A personal diary.","خطأ: المذكرة وثيقة عمل."],
+["Readers of memos are busy, so you cannot assume they will read every word.","True","قراء المذكرات مشغولون، فلا تفترض أنهم سيقرؤون كل كلمة.","لذلك يجب أن يصف سطر الموضوع الفكرة بوضوح وإيجاز، وأن تكون الفقرة التمهيدية منظمة وسهلة المسح السريع.","False","خطأ: العبارة صحيحة."],
+["What are the two purposes of memos?","To bring attention to problems and to solve problems.","لفت الانتباه إلى المشكلات وحلها.","تتحقق بإعلام القارئ أو بإقناعه باتخاذ إجراء، وتكون أفضل عندما تربط غرض الكاتب باحتياجات القارئ.","To advertise products and entertain readers.","خطأ: ليست أهدافها.","To record history and archive documents.","خطأ: ليست هدفاً رئيسياً.","To replace all formal letters.","خطأ: لا تحل محل الخطاب الرسمي."],
+["What is a thesis statement?","A sentence that sums up the central point of your paper or essay.","جملة تلخص النقطة المحورية في ورقتك أو مقالتك.","ويجب أن يرتبط بها كل ما يرد في المقال.","The title of the essay.","خطأ: العنوان ليس أطروحة.","A list of references.","خطأ: المراجع قسم مستقل.","A summary of the conclusion only.","خطأ: الأطروحة تعرض الفكرة المحورية كلها."],
+["A thesis statement usually comes near the end of the introduction.","True","تأتي الأطروحة عادة قرب نهاية المقدمة.","تمهّد المقدمة للموضوع ثم تعرض الأطروحة.","False","خطأ: العبارة صحيحة."],
+["You should wait until the essay is finished before coming up with any thesis.","False","يجب الانتظار حتى ينتهي المقال قبل تكوين أي أطروحة.","العبارة خاطئة: تُكوَّن أطروحة أولية (working thesis) مبكراً لتعطي المقال اتجاهاً وبنية.","True","خطأ: الأطروحة الأولية تأتي مبكراً."],
+["What is step 1 in coming up with a thesis?","Start with a question.","ابدأ بسؤال.","قد يكون السؤال في التكليف، وإن لم يكن فضع سؤالك بنفسك.","Write the conclusion.","خطأ: الخاتمة ليست الخطوة الأولى.","Develop your answer.","خطأ: هذه الخطوة الثالثة.","Edit the grammar.","خطأ: التدقيق مرحلة لاحقة."],
+["“Has the internet had a positive or negative impact on education?” is an example of:","An argumentative essay question.","سؤال لمقال جدلي (إقناعي).","يطلب منك اختيار موقف في نقاش.","An expository essay question.","خطأ: الاستعراضي يشرح حقائق ولا يحسم موقفاً.","A literary analysis question.","خطأ: لا يتعلق بنص أدبي.","A personal essay question.","خطأ: ليس عن تجربة شخصية."],
+["“How did the invention of the printing press change European society?” is an example of:","An expository essay question.","سؤال لمقال استعراضي (شرحي).","يشرح حقائق وتغيرات تاريخية.","An argumentative essay question.","خطأ: لا يطلب اختيار موقف.","A literary analysis question.","خطأ: لا يتعلق بعمل أدبي.","A personal essay question.","خطأ: ليس شخصياً."],
+["“How does Mary Shelley portray the character of Victor Frankenstein?” is an example of:","A literary analysis essay question.","سؤال لمقال تحليل أدبي.","يحلل شخصية في رواية.","An argumentative essay question.","خطأ: لا يطلب اختيار موقف في نقاش.","An expository essay question.","خطأ: لا يشرح عملية أو حدثاً.","A personal essay question.","خطأ: ليس عن تجربة شخصية."],
+["In an argumentative essay, the initial answer to your question should:","Pick a side and take a position on the issue.","اختيار جانب واتخاذ موقف من القضية.","الإجابة الأولية قد تكون بسيطة وتوجّه البحث والكتابة.","Stay completely neutral.","خطأ: المقال الجدلي يتخذ موقفاً.","Only describe the background.","خطأ: الوصف وحده لا يكفي.","Avoid giving any opinion.","خطأ: المطلوب موقف واضح."],
+["What does the final thesis statement do (step 3)?","It states your position and summarizes your overall argument.","تعرض موقفك وتلخص حجتك العامة.","تذكر موقفك وأهم الحجج التي ستدعمه.","It only states a fact.","خطأ: الحقيقة وحدها أطروحة ضعيفة.","It only repeats the question.","خطأ: يجب أن تجيب عن السؤال.","It contains no reasoning.","خطأ: تتضمن الأسباب."],
+["Why is “The U.S. Government should invest in a Green New Deal.” a weak thesis?","It takes a position but does not tell the reader why.","تتخذ موقفاً لكنها لا توضح للقارئ السبب.","الصيغة المحسنة تذكر الأسباب والنقاط الرئيسة.","It is too long and detailed.","خطأ: هي قصيرة وغير مفصلة.","It is an expository thesis.","خطأ: تتخذ موقفاً فهي جدلية.","It lists too many arguments.","خطأ: لا تذكر أي حجة."],
+["What should an expository thesis do?","State the central point clearly and mention the key aspects you will explain.","تذكر النقطة المحورية بوضوح وأهم الجوانب التي ستشرحها.","لا يلزم أن تعرض رأياً قوياً.","Take a strong opinion in every case.","خطأ: لا يلزم رأي قوي.","Be only a direct quotation.","خطأ: يجب أن تكون ادعاءً واضحاً.","Avoid mentioning key aspects.","خطأ: يجب ذكرها."],
+["Why is “Braille was an important nineteenth-century invention.” a weak thesis?","It makes a factual statement but does not tell the reader what they will learn.","عبارة واقعية لا تخبر القارئ بما سيتعلمه.","الأفضل ذكر سياق الاختراع وآثاره الاجتماعية.","It takes a very strong side.","خطأ: لا تتخذ موقفاً.","It is too specific.","خطأ: هي عامة جداً.","It is too long.","خطأ: هي قصيرة."],
+["What must an analytical thesis mention?","The specific aspect you focus on and the insight it gives into the text’s meaning or purpose.","الجانب المحدد الذي تركز عليه والرؤية التي يقدمها عن معنى النص أو غايته.","مثال: الأطروحة المحسنة عن Mr. Hyde.","Only a summary of the plot.","خطأ: التلخيص ليس تحليلاً.","Only the author’s biography.","خطأ: السيرة وحدها لا تكفي.","Only a list of characters.","خطأ: القائمة ليست ادعاءً."],
+["“Mr. Hyde represents Dr. Jekyll’s dark side” is a weak thesis because it is obvious and only describes the surface-level meaning.","True","عبارة «السيد هايد يمثل الجانب المظلم للدكتور جيكل» أطروحة ضعيفة لأنها بديهية وتصف المعنى السطحي فقط.","تحدد الجانب لكنها لا تذكر غاية المؤلف.","False","خطأ: العبارة صحيحة."],
+["Where does the thesis statement generally appear?","At the end of the essay introduction.","في نهاية مقدمة المقال.","هكذا تقود القارئ إلى باقي المقال.","In the references.","خطأ: المراجع قسم منفصل.","On the title page.","خطأ: العنوان ليس مكانها.","At the start of the conclusion only.","خطأ: تأتي في المقدمة."],
+["The best thesis statements are:","Concise, contentious, and coherent.","موجزة وجدلية ومتماسكة.","موجزة: جملة أو جملتان. جدلية: ادعاء يحتاج دليلاً. متماسكة: كل جوانبها تخدم فكرة واحدة.","Long, factual, and general.","خطأ: الطول والعمومية يضعفانها.","Descriptive, neutral, and broad.","خطأ: يلزمها ادعاء محدد.","Detailed, obvious, and repeated.","خطأ: البديهي ضعيف."],
+["A good thesis statement should be a simple statement of fact that everyone already knows.","False","يجب أن تكون الأطروحة الجيدة عبارة بسيطة عن حقيقة يعرفها الجميع.","العبارة خاطئة: الأطروحة الجيدة ادعاء يحتاج إلى أدلة وتحليل ويمكن أن يعارضه الآخرون.","True","خطأ: هذه عبارة لا تصلح أطروحة."],
+["Personal interest: skiing. Academic subject: sports medicine. Which technique is this?","Combine personal interests with an aspect of academic studies.","الجمع بين الاهتمامات الشخصية وجانب من الدراسات الأكاديمية.","ينتج مواضيع مثل حماية الركبتين.","Consider social issues that affect you and your family.","خطأ: التزلج اهتمام وليس قضية اجتماعية.","Consider scientific subjects.","خطأ: الطب الرياضي مجال أكاديمي مرتبط باهتمامك.","Write a personal essay.","خطأ: لا يمكن اعتبار المقال الشخصي بحثاً."],
+["Personal interest: the education of my child. Topic: hyperactive children. Which technique is this?","Consider social issues that affect you and your family.","النظر في القضايا الاجتماعية التي تؤثر فيك وفي أسرتك.","سلوك الطفل في المدرسة قضية اجتماعية أسرية.","Combine personal interests with academic studies.","خطأ: المثال عن قضية أسرية لا هواية.","Consider scientific subjects.","خطأ: لا يبدأ من موضوع علمي.","Free writing.","خطأ: هذه طريقة لتوليد الأفكار."],
+["Personal interest: ponds and well water on the family farm. Topic: chemical toxins in the water. Which technique is this?","Consider scientific subjects, if appropriate.","النظر في الموضوعات العلمية إن كان ذلك مناسباً.","تحوّل الملاحظة الشخصية إلى موضوع علمي.","Combine personal interests with academic studies.","خطأ: هنا موضوع علمي في الماء.","Consider social issues affecting your family.","خطأ: لا يركز على قضية اجتماعية.","Asking questions.","خطأ: هذه طريقة لتوليد الأفكار."],
+["What is free writing?","Writing nonstop about a topic without worrying about grammar or style.","الكتابة المتواصلة عن موضوع دون الاهتمام بالقواعد أو الأسلوب.","تنتج عبارات وملاحظات تفيد في تركيز الفكرة.","Keeping a list of key terms from the literature.","خطأ: هذا listing keywords.","Searching only in reliable databases.","خطأ: هذا بحث وليس كتابة حرة.","Writing the final draft carefully.","خطأ: الكتابة الحرة لا تُنقَّح."],
+["Asking questions about the subject can provide clear boundaries for the paper.","True","يمكن أن يوفر طرح الأسئلة حول الموضوع حدوداً واضحة للورقة.","البحث عملية للإجابة عن أسئلة، والباحث الجيد من يسأل.","False","خطأ: العبارة صحيحة."],
+["Which source is considered reliable according to the lecture?","Library databases such as InfoTrac, ERIC, ProQuest, and EBSCOhost.","قواعد بيانات المكتبة مثل InfoTrac وERIC وProQuest وEBSCOhost.","تُراجَع محتوياتها بواسطة هيئات التحرير والأقران.","Personal home pages.","خطأ: لا تخضع لمراجعة.","Sites full of sales banners.","خطأ: غرضها تجاري.","Sites that advocate special interests.","خطأ: قد لا تكون محايدة."],
+["Articles that first appeared in a printed version were, in most cases, examined by an editorial board.","True","المقالات التي ظهرت أولاً مطبوعةً فحصتها غالباً هيئة تحرير.","وكذلك يُنصح بالبحث عن راعٍ موثوق مثل جامعة أو متحف أو منظمة مهنية.","False","خطأ: العبارة صحيحة."],
+["What does the Boolean operator AND do?","Narrows the search by retrieving only records that contain all the terms.","يضيّق البحث بإظهار السجلات التي تحتوي كل المصطلحات.","مثال: Food + dye + hyperactivity.","Broadens the search to any of the words.","خطأ: هذا OR.","Excludes a word from the results.","خطأ: هذا NOT.","Searches for an exact phrase.","خطأ: هذا دور علامات الاقتباس."],
+["What does the Boolean operator OR do?","Broadens the search to include records containing more than one keyword.","يوسّع البحث ليشمل السجلات التي تحتوي أكثر من كلمة مفتاحية.","مثال: Food AND dye AND hyperactivity OR allergy.","Narrows the search to records with all terms.","خطأ: هذا AND.","Excludes sites with a word.","خطأ: هذا NOT.","Finds variant word endings.","خطأ: هذا دور النجمة."],
+["What does the Boolean operator NOT (–) do?","Excludes sites that contain the specified word or phrase.","يستبعد المواقع التي تحتوي الكلمة أو العبارة المحددة.","مثال: Food AND dye AND hyperactivity NOT cancer.","Includes records with all terms.","خطأ: هذا AND.","Includes records with either term.","خطأ: هذا OR.","Searches for an exact phrase.","خطأ: هذا دور علامات الاقتباس."],
+["What do quotation marks do in a keyword search?","Search for an exact phrase.","البحث عن عبارة مطابقة تماماً.","مثال: “food dye” AND “hyperactive children”.","Exclude a word from the results.","خطأ: هذا NOT.","Broaden the search to any word.","خطأ: هذا OR.","Replace the ending of a word.","خطأ: هذا دور النجمة."],
+["What does the asterisk (*) do in a search such as Diet*?","Finds variant endings of the root word, such as diet, diets, and dietary.","يجد النهايات المختلفة للجذر مثل diet وdiets وdietary.","تستبدل النجمة حرفاً أو أكثر في نهاية الكلمة.","Excludes the word diet.","خطأ: لا تستبعد الكلمة.","Finds only the exact word diet.","خطأ: تبحث عن صيغ متعددة.","Narrows the search to all terms.","خطأ: هذا AND."],
+["Using OR makes your search smaller and shows fewer results.","False","استخدام OR يجعل البحث أصغر ويظهر نتائج أقل.","العبارة خاطئة: OR يوسّع البحث ويزيد النتائج، أما AND فيضيّقه.","True","خطأ: OR يوسّع البحث."],
+["Which are the five essential ingredients of a short proposal?","Topic, purpose, audience, your voice as the writer, and a preliminary thesis or hypothesis.","الموضوع والغرض والجمهور ودورك ككاتب وأطروحة أولية أو فرضية.","الغرض: الشرح أو التحليل أو الإقناع. الدور: مُخبِر أو مناصر.","Cover page, abstract, purpose statement, qualification, and literature review.","خطأ: هذه عناصر المقترح الطويل.","Title, budget, timetable, appendix, and glossary.","خطأ: ليست العناصر الخمسة.","Introduction, body, conclusion, references, and appendix.","خطأ: هذه أقسام الورقة لا المقترح."],
+["Which element belongs to the long research proposal?","A statement of qualification explaining your experience and special qualities for the project.","بيان مؤهلات يشرح خبرتك وما تتميز به للمشروع.","ومن عناصره أيضاً الغلاف والملخص (50–100 كلمة) والغرض ومراجعة الأدبيات ومناهج البحث.","An advertisement for the project.","خطأ: ليس عنصراً من عناصره.","A personal diary of the researcher.","خطأ: ليس عنصراً من عناصره.","A copy of the grading rubric.","خطأ: ليس عنصراً من عناصره."]
+];
+// ترجمة السؤال والخيارات الخاطئة لأسئلة الاختيار من متعدد: [سؤال، خطأ1، خطأ2، خطأ3]
+const AR={
+1:["يُكتب الخطاب الرسمي (التجاري) لأغراض مثل:","الدردشة العفوية مع الأصدقاء.","مشاركة المشاعر الشخصية فقط.","التذكيرات الداخلية داخل المكتب."],
+3:["أين يُكتب عنوان المرسل في الخطاب الرسمي؟","في الزاوية العلوية اليسرى.","في أسفل الصفحة.","في منتصف الصفحة."],
+5:["أين يُكتب التاريخ في الخطاب الرسمي؟","في نهاية الخطاب.","بعد التحية.","في التذييل."],
+6:["أين يُكتب لقب المستلم وعنوانه (inside address)؟","في الزاوية العلوية اليمنى.","بعد الخاتمة.","بعد المتن."],
+7:["أين يظهر سطر الموضوع، وكيف يمكن كتابته؟","قبل التاريخ، بخط عادي صغير.","بعد التوقيع.","قبل عنوانك."],
+8:["إذا لم تعرف اسم المستلم، فأي تحية مناسبة؟","مرحباً بك.","عزيزي صديقي.","هاي."],
+10:["يُستخدم اللقب Ms. مع:","المتزوجات فقط.","غير المتزوجات فقط.","الرجال."],
+11:["ماذا يجب أن تفعل الفقرة الأولى من متن الخطاب؟","تعطي كل تفاصيل الخلفية.","تذكر الإجراء المتوقع.","تكرر عنوان المستلم."],
+12:["ماذا يجب أن تذكر الفقرة الأخيرة من الخطاب الرسمي؟","غرض الخطاب.","عنوانك الكامل.","التاريخ."],
+13:["أي عبارة ختام مناسبة في الخطاب الرسمي؟","نراك قريباً!","إلى اللقاء الآن.","مع الحب،"],
+14:["لماذا تُكتب كلمة Enclosures تحت الخاتمة؟","لتقديم الشكر.","لتحل محل التوقيع.","لكتابة عنوان المرسل."],
+15:["كلمة memorandum مشتقة من الكلمة memorandus وتعني:","ما يُكتب بسرعة.","ما يُرسل للخارج.","ما يجب توقيعه."],
+16:["أي وصف يناسب المذكرة (memorandum) أكثر؟","تقرير طويل يُرسل للعملاء.","خطاب رسمي إلى شركة أخرى.","مذكرة يوميات شخصية."],
+18:["ما هدفا المذكرات؟","الإعلان عن المنتجات وتسلية القراء.","تسجيل التاريخ وأرشفة الوثائق.","استبدال كل الخطابات الرسمية."],
+19:["ما الأطروحة (thesis statement)؟","عنوان المقال.","قائمة المراجع.","ملخص الخاتمة فقط."],
+22:["ما الخطوة الأولى لتكوين أطروحة؟","اكتب الخاتمة.","طوّر إجابتك.","دقّق القواعد."],
+23:["سؤال «هل كان للإنترنت أثر إيجابي أم سلبي على التعليم؟» مثال على:","سؤال لمقال استعراضي.","سؤال لتحليل أدبي.","سؤال لمقال شخصي."],
+24:["سؤال «كيف غيّر اختراع المطبعة المجتمع الأوروبي؟» مثال على:","سؤال لمقال جدلي.","سؤال لتحليل أدبي.","سؤال لمقال شخصي."],
+25:["سؤال «كيف تصوّر ماري شيلي شخصية فيكتور فرانكنشتاين؟» مثال على:","سؤال لمقال جدلي.","سؤال لمقال استعراضي.","سؤال لمقال شخصي."],
+26:["في المقال الجدلي، يجب أن تكون الإجابة الأولية عن سؤالك:","محايدة تماماً.","وصفاً للخلفية فقط.","خالية من أي رأي."],
+27:["ماذا تفعل الأطروحة النهائية (الخطوة 3)؟","تذكر حقيقة فقط.","تكرر السؤال فقط.","لا تتضمن أي تعليل."],
+28:["لماذا تُعد عبارة «يجب أن تستثمر الحكومة الأمريكية في صفقة خضراء جديدة» أطروحة ضعيفة؟","لأنها طويلة ومفصلة جداً.","لأنها أطروحة استعراضية.","لأنها تسرد حججاً كثيرة."],
+29:["ماذا يجب أن تفعل الأطروحة الاستعراضية؟","تتخذ رأياً قوياً في كل الحالات.","تكون اقتباساً مباشراً فقط.","تتجنب ذكر الجوانب الرئيسة."],
+30:["لماذا تُعد عبارة «كانت طريقة برايل اختراعاً مهماً في القرن التاسع عشر» أطروحة ضعيفة؟","لأنها تتخذ موقفاً قوياً جداً.","لأنها محددة جداً.","لأنها طويلة جداً."],
+31:["ماذا يجب أن تذكر الأطروحة التحليلية؟","ملخص الحبكة فقط.","سيرة المؤلف فقط.","قائمة الشخصيات فقط."],
+33:["أين تظهر الأطروحة عادة؟","في المراجع.","في صفحة العنوان.","في بداية الخاتمة فقط."],
+34:["أفضل الأطروحات تكون:","طويلة وواقعية وعامة.","وصفية ومحايدة وواسعة.","مفصلة وبديهية ومكررة."],
+36:["الاهتمام الشخصي: التزلج. المجال الأكاديمي: الطب الرياضي. ما الأسلوب المستخدم؟","النظر في القضايا الاجتماعية التي تؤثر فيك وفي أسرتك.","النظر في الموضوعات العلمية.","كتابة مقال شخصي."],
+37:["الاهتمام الشخصي: تعليم طفلي. الموضوع: الأطفال مفرطو الحركة. ما الأسلوب؟","الجمع بين الاهتمامات الشخصية والدراسات الأكاديمية.","النظر في الموضوعات العلمية.","الكتابة الحرة."],
+38:["الاهتمام الشخصي: برك المزرعة وماء الآبار. الموضوع: السموم الكيميائية في الماء. ما الأسلوب؟","الجمع بين الاهتمامات الشخصية والدراسات الأكاديمية.","النظر في القضايا الاجتماعية التي تؤثر في أسرتك.","طرح الأسئلة."],
+39:["ما الكتابة الحرة (free writing)؟","الاحتفاظ بقائمة مصطلحات أساسية من الأدبيات.","البحث في قواعد بيانات موثوقة فقط.","كتابة المسودة النهائية بعناية."],
+41:["أي مصدر يُعد موثوقاً حسب المحاضرة؟","صفحات شخصية.","مواقع مليئة بإعلانات البيع.","مواقع تدعو إلى مصالح خاصة."],
+43:["ماذا يفعل العامل المنطقي AND؟","يوسّع البحث إلى أي كلمة.","يستبعد كلمة من النتائج.","يبحث عن عبارة مطابقة تماماً."],
+44:["ماذا يفعل العامل المنطقي OR؟","يضيّق البحث إلى السجلات التي فيها كل المصطلحات.","يستبعد المواقع التي فيها كلمة.","يجد نهايات مختلفة للكلمة."],
+45:["ماذا يفعل العامل المنطقي NOT (–)؟","يشمل السجلات التي فيها كل المصطلحات.","يشمل السجلات التي فيها أي مصطلح.","يبحث عن عبارة مطابقة تماماً."],
+46:["ماذا تفعل علامات الاقتباس في البحث بالكلمات المفتاحية؟","استبعاد كلمة من النتائج.","توسيع البحث إلى أي كلمة.","استبدال نهاية الكلمة."],
+47:["ماذا تفعل النجمة (*) في بحث مثل Diet*؟","تستبعد كلمة diet.","تجد الكلمة diet فقط بالضبط.","تضيّق البحث إلى كل المصطلحات."],
+49:["ما العناصر الخمسة الأساسية في المقترح القصير؟","غلاف وملخص وبيان الغرض والمؤهلات ومراجعة الأدبيات.","عنوان وميزانية وجدول زمني وملحق ومسرد.","مقدمة ومتن وخاتمة ومراجع وملحق."],
+50:["أي عنصر ينتمي إلى مقترح البحث الطويل؟","إعلان عن المشروع.","يوميات شخصية للباحث.","نسخة من معايير التقييم."]
+};
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tl=x=>x==="True"?"صح":"خطأ";
+let order,idx,score,log;
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function opts(no){
+  const d=D[no-1],tf=d.length===6,A=AR[no];
+  const R={t:d[1],r:1,a:tf?tl(d[1]):d[2]};
+  if(tf){const W={t:d[4],y:d[5],a:tl(d[4])};return d[1]==="True"?[R,W]:[W,R]}
+  return shuf([R,{t:d[4],y:d[5],a:A[1]},{t:d[6],y:d[7],a:A[2]},{t:d[8],y:d[9],a:A[3]}]);
+}
+function start(sq){order=[...Array(D.length).keys()].map(i=>i+1);if(sq)order=shuf(order);idx=0;score=0;log=[];render()}
+function topRow(left,right){const t=mk("div","top");t.appendChild(mk("span","",left));t.appendChild(mk("span","",right));return t}
+function render(){
+  const app=$("app");app.innerHTML="";const N=order.length;
+  if(idx>=N)return finish();
+  const no=order[idx],d=D[no-1],tf=d.length===6,os=opts(no);
+  app.appendChild(topRow("Question "+(idx+1)+" / "+N+" — السؤال "+(idx+1)+" من "+N,"Score — "+score+" :النتيجة"));
+  const bar=mk("div","bar"),fill=mk("i");fill.style.width=(idx/N*100)+"%";bar.appendChild(fill);app.appendChild(bar);
+  app.appendChild(mk("div","qe",(idx+1)+". "+(tf?"True or False: ":"")+d[0]));
+  app.appendChild(mk("div","qa",tf?"صح أم خطأ: "+d[2]:AR[no][0]));
+  const bs=os.map((o,i)=>{
+    const b=mk("button","o");b.appendChild(mk("span","l","ABCD"[i]));b.appendChild(mk("span","",o.t+" — "+o.a));
+    b.onclick=()=>{
+      bs.forEach((x,j)=>{x.disabled=true;if(os[j].r)x.classList.add("ok")});
+      if(o.r)score++;else b.classList.add("no");
+      log.push({no,o,os});
+      setTimeout(()=>{idx++;render()},700);
+    };
+    app.appendChild(b);return b;
+  });
+  window.scrollTo(0,0);
+}
+function finish(){
+  const app=$("app"),N=order.length;app.innerHTML="";
+  app.appendChild(topRow("Finished — انتهى الاختبار","Score — "+score+" / "+N));
+  const bar=mk("div","bar"),fill=mk("i");fill.style.width="100%";bar.appendChild(fill);app.appendChild(bar);
+  app.appendChild(mk("div","big",Math.round(score/N*100)+"%"));
+  app.appendChild(mk("div","sub","النتيجة: "+score+" من "+N));
+  const bt=mk("div","btns");
+  const b1=mk("button","b","إعادة الاختبار");b1.onclick=()=>start(false);
+  const b2=mk("button","b","خلط الأسئلة وإعادة");b2.onclick=()=>start(true);
+  bt.appendChild(b1);bt.appendChild(b2);app.appendChild(bt);
+  const wrong=log.filter(x=>!x.o.r);
+  app.appendChild(mk("h3","",wrong.length?"مراجعة الأخطاء ("+wrong.length+")":"ممتاز! لا توجد أخطاء"));
+  wrong.forEach(x=>{
+    const d=D[x.no-1],tf=d.length===6,R=x.os.find(o=>o.r),r=mk("div","rv");
+    r.appendChild(mk("div","e",x.no+". "+(tf?"True or False: ":"")+d[0]));
+    r.appendChild(mk("div","a",tf?d[2]:AR[x.no][0]));
+    r.appendChild(mk("div","w","✗ اخترت: "+x.o.t+" — "+x.o.a));
+    r.appendChild(mk("div","x w",x.o.y));
+    r.appendChild(mk("div","g","✓ الصحيح: "+R.t+" — "+R.a));
+    r.appendChild(mk("div","x","الشرح: "+d[3]));
+    app.appendChild(r);
+  });
+  window.scrollTo(0,0);
+}
+start(false);
+</script>
+</body>
+</html>
